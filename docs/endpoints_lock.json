@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "endpoints_lock",
+  "description": "Pre-registered endpoints, tolerances, and seed allocation. Frozen and hash-pinned before any LAUS reproduction run. Tolerance numerical values are populated after the real-only NRMS-supervised baseline completes.",
+  "frozen": false,
+  "phase": 1,
+  "statistical_plan_sha": null,
+  "primary_endpoints": {
+    "phase1_gate": [
+      "MRR vs Park 2025 Table 2 within tolerance",
+      "nDCG@5 vs Park 2025 Table 2 within tolerance",
+      "nDCG@10 vs Park 2025 Table 2 within tolerance",
+      "Ablation direction-of-effect for -RCS and -Permutations matches Park"
+    ],
+    "phase2_utility": "Paired ΔMRR between C4 (Persona-LAUS full) and C2 (LAUS reproduction) on MIND, L5b regime",
+    "phase2_fidelity": "Paired ΔJS-divergence on category distribution between C4 and C2 simulated histories vs held-out real impression-clicked distribution on MIND"
+  },
+  "tolerance_rule": "max(2 * sigma_real, 0.005) per metric, where sigma_real is the sample standard deviation across 5 seeds of the real-only NRMS-supervised baseline on the corresponding dataset",
+  "tolerance_values": {
+    "mind": {
+      "mrr": null,
+      "ndcg5": null,
+      "ndcg10": null,
+      "frozen_at_run_id": null
+    },
+    "adressa": {
+      "mrr": null,
+      "ndcg5": null,
+      "ndcg10": null,
+      "frozen_at_run_id": null
+    },
+    "ebnerd": {
+      "mrr": null,
+      "ndcg5": null,
+      "ndcg10": null,
+      "frozen_at_run_id": null
+    }
+  },
+  "park_2025_table_2_targets": {
+    "mind": {
+      "laus": { "mrr": 0.3140, "ndcg5": 0.3442, "ndcg10": 0.4023 },
+      "laus_minus_rcs": { "mrr": 0.3066, "ndcg5": 0.3370, "ndcg10": 0.3958 },
+      "laus_minus_permutations": { "mrr": 0.3082, "ndcg5": 0.3356, "ndcg10": 0.3947 },
+      "laus_plus_supervised": { "mrr": 0.3183, "ndcg5": 0.3543, "ndcg10": 0.4169 },
+      "supervised_real_only_reference": { "mrr": 0.3174, "ndcg5": 0.3451, "ndcg10": 0.4091 }
+    },
+    "adressa": {
+      "laus": { "mrr": 0.3611, "ndcg5": 0.3715, "ndcg10": 0.4431 }
+    },
+    "ebnerd": {
+      "laus": { "mrr": 0.3456, "ndcg5": 0.3816, "ndcg10": 0.4598 }
+    }
+  },
+  "seed_allocation": {
+    "mind_headline": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "mind_ablations": [0, 1, 2, 3, 4],
+    "adressa": [0, 1, 2, 3, 4],
+    "ebnerd": [0, 1, 2, 3, 4],
+    "phase2_robustness": [100, 101, 102]
+  },
+  "practical_significance_threshold": {
+    "delta_mrr": 0.005
+  },
+  "tests": {
+    "primary_paired": "paired t-test",
+    "primary_nonparametric": "Wilcoxon signed-rank",
+    "primary_correction": "Holm-Bonferroni across family {C3, C4, C5, C6, C7, C9, C10} vs C2",
+    "secondary_correction": "Benjamini-Hochberg FDR alpha=0.05",
+    "effect_size": "Cohen d_z and bootstrap 95% CI of median delta (10000 resamples)"
+  },
+  "phase2_conditions": [
+    "C1 real-only",
+    "C2 LAUS faithful paper-based reproduction",
+    "C3 LAUS + matched-length neutral summary",
+    "C4 Persona-LAUS full (structured + free-text)",
+    "C5 Persona-LAUS shuffled",
+    "C6 Persona-LAUS structured only",
+    "C7 Persona-LAUS free-text only",
+    "C8a..C8i Persona-LAUS field-drop sweep",
+    "C9 Persona-LAUS structured-correct + free-text-randomized",
+    "C10 Persona-LAUS free-text-correct + structured-randomized"
+  ],
+  "anti_cherry_picking": {
+    "best_seed_reporting": "forbidden",
+    "per_seed_disclosure": "required",
+    "abstract_reports_primary": "always, regardless of outcome"
+  }
+}

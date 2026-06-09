@@ -1,0 +1,45 @@
+# MIND dataset config.
+# Related implementation assumptions: A36, A37, A38, A39, A60, A62.
+
+inherits: ../base.yaml
+
+dataset_id: mind
+language: en
+
+source:
+  base_url: "https://msnews.github.io/"
+  archives:
+    - name: "MINDlarge_news"
+      url: null         # pin after first download
+      sha256: null      # pin after first download
+    - name: "MINDsmall_train"
+      url: null
+      sha256: null
+    - name: "MINDsmall_dev"
+      url: null
+      sha256: null
+
+paths:
+  raw_root: "data/raw/mind"
+  processed_root: "data/processed/mind"
+  news_parquet: "data/processed/mind/news.parquet"
+  behaviors_train_parquet: "data/processed/mind/behaviors_train.parquet"
+  behaviors_dev_parquet: "data/processed/mind/behaviors_dev.parquet"
+  contriever_index: "data/processed/mind/contriever_index"
+  pool_separation_report: "data/processed/mind/pool_separation_report.json"
+
+split:
+  simulation_pool_source: "MINDlarge_news_minus_eval_articles"   # A62
+  supervised_training_source: "MINDsmall_train"
+  evaluation_source: "MINDsmall_dev"
+
+simulation:
+  n_simulated_users: 10000                  # A36
+  user_selection: "uniform_random_from_train_users_with_history_ge_1"  # A37
+  user_selection_seed: 42                   # A37
+  per_user_starting_history: "empty"        # A38 default
+  max_simulated_history_M: 25               # A39
+  cold_start_allowed: true                  # A63
+
+leakage_check:
+  assert_simulation_pool_disjoint_eval_articles: true   # A62; sanity test T-18

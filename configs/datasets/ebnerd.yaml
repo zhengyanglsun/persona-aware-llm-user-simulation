@@ -1,0 +1,43 @@
+# EB-NeRD (small) dataset config.
+# Related implementation assumptions: A36-A39, A58, A59, A60, A62.
+
+inherits: ../base.yaml
+
+dataset_id: ebnerd
+language: da
+
+source:
+  base_url: "https://recsys.eb.dk/"
+  archives:
+    - name: "ebnerd_small"
+      url: null
+      sha256: null
+
+paths:
+  raw_root: "data/raw/ebnerd"
+  processed_root: "data/processed/ebnerd"
+  news_parquet: "data/processed/ebnerd/news.parquet"
+  behaviors_train_parquet: "data/processed/ebnerd/behaviors_train.parquet"
+  behaviors_val_parquet: "data/processed/ebnerd/behaviors_val.parquet"
+  contriever_index: "data/processed/ebnerd/contriever_index"
+  pool_separation_report: "data/processed/ebnerd/pool_separation_report.json"
+
+version:
+  release: "ebnerd_small"          # A58
+  documented_sha256: null            # record at download time
+
+split:
+  simulation_pool_source: "ebnerd_small_train_news"   # A59 paper-explicit
+  supervised_training_source: "ebnerd_small_train"
+  evaluation_source: "ebnerd_small_validation"
+
+simulation:
+  n_simulated_users: 10000
+  user_selection: "uniform_random_from_train_users_with_history_ge_1"
+  user_selection_seed: 42
+  per_user_starting_history: "empty"
+  max_simulated_history_M: 25
+  cold_start_allowed: true
+
+leakage_check:
+  assert_simulation_pool_disjoint_eval_articles: true

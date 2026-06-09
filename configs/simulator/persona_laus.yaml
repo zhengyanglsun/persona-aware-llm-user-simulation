@@ -1,0 +1,20 @@
+# Persona-LAUS simulator config — Phase-2 RESERVED.
+# This file is a placeholder. The CLI for persona simulation refuses to run
+# in Phase 1.
+
+inherits: ./laus_contriever.yaml
+
+condition_id: "Persona-LAUS-full"   # also covers C5..C10 sub-conditions via overrides
+phase: 2
+
+persona:
+  enabled: true
+  inference_config: "../persona/inference_qwen2_5_72b.yaml"
+  design_doc: "docs/persona_design.md"
+  prompt_injection_position: "after_history_before_candidates"
+  block_components:
+    structured_controls: true
+    free_text_summary: true
+
+# Phase-2 conditions are selected by CLI flag (--variant C3|C4|C5|...); each
+# variant adjusts only the persona block content, not anything else.

@@ -1,0 +1,33 @@
+{
+  "$comment": "Phase-2 endpoints lock. Frozen at Phase-2 entry, not at scaffold time. This stub records the planned structure; values are populated when Phase 2 begins.",
+  "frozen": false,
+  "phase": 2,
+  "statistical_plan_sha": null,
+  "persona_design_sha": null,
+  "conditions_locked": false,
+  "primary_endpoints": {
+    "utility_primary": "paired ΔMRR between C4 (Persona-LAUS full) and C2 (LAUS reproduction) on MIND, L5b regime",
+    "fidelity_primary": "paired ΔJS-divergence on category distribution between C4 and C2 simulated histories vs held-out real impression-clicked distribution on MIND"
+  },
+  "tolerance_carryover_from_phase1": true,
+  "persona_inference": {
+    "primary_model": "Qwen2.5-72B-Instruct",
+    "alternate_model": "DeepSeek-V3",
+    "fallback_model": "Llama-3.1-8B-Instruct",
+    "decoding": { "temperature": 0, "greedy": true, "max_tokens": 120 }
+  },
+  "behavior_controls": {
+    "count": 7,
+    "names": [
+      "novelty_preference",
+      "popularity_preference",
+      "topic_persistence",
+      "diversity_tolerance",
+      "recency_sensitivity",
+      "category_focus",
+      "semantic_exploration"
+    ],
+    "binning": "tertile across users in training split",
+    "leakage_rule": "training-visible window only; validation/test impressions never read"
+  }
+}

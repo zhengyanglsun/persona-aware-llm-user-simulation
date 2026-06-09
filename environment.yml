@@ -1,0 +1,22 @@
+# Conda environment for the GPU node.
+# Phase 1 uses this to bring up vLLM + torch + CUDA with reproducible pins.
+# The Phase-1 step 5 baseline runs do NOT yet require GPU.
+name: paus-phase1
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -e .[dev]
+      # GPU extras installed separately on the GPU node:
+      #   pip install -e .[gpu]
+  # System libraries the wheel-based pip stack needs at runtime.
+  - libgcc-ng
+  - libstdcxx-ng
+  # Optional: CUDA runtime + toolkit; pin to match the driver on the GPU node.
+  # Uncomment and pin once the target GPU node is known:
+  # - pytorch::pytorch-cuda=12.1
+  # - nvidia::cuda-toolkit=12.1

@@ -1,0 +1,39 @@
+# Llama-3.1-70B simulator config (paper-based default).
+# Related implementation assumptions: A01, A02, A03, A04, A05, A06, A07, A08,
+# A09, A10, A11, A12, A13, A14, A15, A28, A29, A30.
+
+inherits: ../base.yaml
+
+model:
+  hf_id: "meta-llama/Llama-3.1-70B-Instruct"
+  hf_revision: null   # pin during Phase-1 step 1; refuse to run with revision=main
+  variant: "instruct"  # A01 default; base + few-shot is a Layer-6 alternative
+
+serving:
+  framework: "vllm"
+  vllm_version: ">=0.6,<0.8"
+  weight_dtype: "bfloat16"             # A03
+  kv_cache_dtype: "bfloat16"           # A05
+  quantization: "none"                 # A04 ROBUSTNESS TARGET (none for primary)
+  max_model_len: 8192                  # A06
+  tensor_parallel_size: null            # set on the GPU node
+  enforce_eager: false
+  trust_remote_code: false
+
+decoding:
+  max_tokens: 1                        # A07; FIRST single-token decoding
+  temperature_for_sampling: 1.0        # A28; only used when sampling the next click from averaged P_i
+  top_k: null                          # A29
+  top_p: null                          # A29
+  logprobs: 20                         # we read the 20 identifier-token logprobs
+
+first_token_decoder:
+  identifier_tokens: "uppercase_letters_A_to_T"   # A11; L=20
+  prompt_ends_with: "\nAnswer: "                  # A13
+  case_sensitive: true                            # A14
+  softmax_scope: "restricted_to_identifiers"      # A15; restricted over 20 letter logits
+  logit_bias: null                                # A10
+  startup_assertion_single_token: true            # A12
+
+constraints:
+  max_prompt_tokens: 8000              # safety margin under max_model_len (A06)

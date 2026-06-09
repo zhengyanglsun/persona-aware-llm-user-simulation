@@ -1,0 +1,26 @@
+# Persona inference — DeepSeek-V3 (ALTERNATE).
+# PHASE-2 RESERVED. Not used in Phase 1.
+
+inherits: ../base.yaml
+
+generator_id: "deepseek_v3"
+hf_id: "deepseek-ai/DeepSeek-V3"
+hf_revision: null
+
+serving:
+  framework: "vllm"
+  weight_dtype: "bfloat16"
+  quantization: "none"
+
+decoding:
+  temperature: 0.0
+  greedy: true
+  max_tokens: 120
+  seed_per_user: true
+
+prompt:
+  template_id: "persona_inference_v1"
+  forbidden_outputs:
+    - "demographics_age_gender_occupation_location"
+    - "psychological_personality_traits"
+    - "political_views"

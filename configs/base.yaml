@@ -1,0 +1,38 @@
+# Common defaults inherited by every run config via deep-merge.
+# Per-run configs override only what they need.
+
+project: persona-aware-llm-user-simulation
+phase: 1
+
+paths:
+  data_raw_root: "data/raw"
+  data_processed_root: "data/processed"
+  artifacts_root: "artifacts"
+  registry_path: "artifacts/runs_registry.csv"
+  paper_to_runs_path: "artifacts/paper_to_runs.csv"
+  template_samples_root: "artifacts/_template_samples"
+  analysis_root: "artifacts/_analysis"
+  gates_root: "artifacts/_gates"
+  env_root: "artifacts/_env"
+
+logging:
+  level: INFO
+  jsonl: true
+  stdout: true
+
+hashing:
+  algorithm: sha256
+  exclude_filenames:
+    - "sha256.txt"
+
+reproducibility:
+  pip_freeze: true
+  conda_env_export: true
+  nvidia_smi: true
+  capture_hf_revisions: true
+
+seeds:
+  top_level_seed: 42
+  per_user_seed_template: "{seed_base} + hash(user_id) mod 2**31"
+
+run_id_format: "{phase}-{dataset}-{condition}-{seed}-{datetime_utc}-{config_sha8}"

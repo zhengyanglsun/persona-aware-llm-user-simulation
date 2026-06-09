@@ -1,0 +1,90 @@
+# Public-bundle release policy.
+# scripts/build_public_bundle.sh consults this file and refuses to copy
+# anything matching `forbidden_patterns` for a dataset whose license blocks it.
+
+bundle_root: "artifacts/_public"
+
+datasets:
+  mind:
+    license: "Microsoft Research License (MIND) — research, non-commercial; raw redistribution prohibited; metric derivatives permitted."
+    allowed:
+      - "configs/datasets/mind.yaml"
+      - "artifacts/<run_id>/manifest.json"
+      - "artifacts/<run_id>/config.yaml"
+      - "artifacts/<run_id>/outputs/trainer/metrics.json"
+      - "artifacts/<run_id>/outputs/analysis/gate_report.json"
+      - "artifacts/<run_id>/outputs/simulator/prompts_sample.jsonl.gz"  # MIND titles allowed
+      - "artifacts/<run_id>/outputs/simulator/per_step_log.jsonl.gz"
+      - "src/**/*.py"
+      - "tests/**/*.py"
+      - "docs/statistical_plan.md"
+      - "docs/protocol_checklist.md"
+      - "docs/implementation_assumptions.md"
+      - "docs/deviations.md"
+      - "docs/endpoints_lock.json"
+      - "artifacts/_analysis/**/*.json"
+      - "artifacts/_gates/**/*.json"
+      - "artifacts/runs_registry.csv"
+      - "artifacts/paper_to_runs.csv"
+    forbidden_patterns:
+      - "data/raw/**"
+      - "data/processed/**/behaviors_*.parquet"
+      - "data/processed/**/news.parquet"
+
+  adressa:
+    license: "NTNU / Adresseavisen academic license — redistribution requires user to obtain dataset from NTNU."
+    allowed:
+      - "configs/datasets/adressa.yaml"
+      - "artifacts/<run_id>/manifest.json"
+      - "artifacts/<run_id>/config.yaml"
+      - "artifacts/<run_id>/outputs/trainer/metrics.json"
+      - "artifacts/<run_id>/outputs/analysis/gate_report.json"
+      - "artifacts/<run_id>/outputs/simulator/prompts_sample_public.jsonl.gz"  # redacted variant only
+      - "src/**/*.py"
+      - "tests/**/*.py"
+      - "docs/**/*.md"
+      - "docs/endpoints_lock.json"
+    forbidden_patterns:
+      - "data/raw/**"
+      - "data/processed/**"
+      - "artifacts/<run_id>/outputs/simulator/prompts_sample.jsonl.gz"  # full prompts contain Adressa text
+      - "artifacts/<run_id>/outputs/simulator/per_step_log.jsonl.gz"     # contains identifier_logits tied to titles
+
+  ebnerd:
+    license: "Ekstra Bladet RecSys Challenge license — research use; redistribution constrained per challenge terms."
+    allowed:
+      - "configs/datasets/ebnerd.yaml"
+      - "artifacts/<run_id>/manifest.json"
+      - "artifacts/<run_id>/config.yaml"
+      - "artifacts/<run_id>/outputs/trainer/metrics.json"
+      - "artifacts/<run_id>/outputs/analysis/gate_report.json"
+      - "artifacts/<run_id>/outputs/simulator/prompts_sample_public.jsonl.gz"
+      - "src/**/*.py"
+      - "tests/**/*.py"
+      - "docs/**/*.md"
+      - "docs/endpoints_lock.json"
+    forbidden_patterns:
+      - "data/raw/**"
+      - "data/processed/**"
+      - "artifacts/<run_id>/outputs/simulator/prompts_sample.jsonl.gz"
+      - "artifacts/<run_id>/outputs/simulator/per_step_log.jsonl.gz"
+
+# Always-released items (license-independent)
+always_allowed:
+  - "README.md"
+  - "LICENSE"
+  - "pyproject.toml"
+  - "environment.yml"
+  - "requirements.lock"
+  - "Makefile"
+  - ".gitignore"
+  - ".pre-commit-config.yaml"
+  - "scripts/**/*.sh"
+
+# Never released
+never_allowed:
+  - "**/.env"
+  - "**/credentials*"
+  - "**/*.pt"
+  - "**/*.bin"
+  - "**/*.safetensors"

@@ -1,0 +1,51 @@
+# NRMS-DistilBERT downstream recommender config (paper-based default).
+# Related implementation assumptions: A40, A41, A42, A43, A44, A45, A46, A47,
+# A48, A49, A50, A51, A52, A53, A54, A55, A56.
+
+inherits: ../base.yaml
+
+architecture:
+  type: "nrms_distilbert"
+  self_attention_heads: 16            # A40
+  user_encoder_hidden: 256            # A41
+  news_encoder_hidden: 768            # A41 (DistilBERT hidden)
+  dropout: 0.2                        # A42
+  user_history_cap: 50                # A43
+  max_title_length_bpe: 32            # A44
+
+news_encoder:
+  hf_id_per_language:
+    en: "distilbert-base-uncased"               # A46 MIND
+    no: "distilbert-base-multilingual-cased"    # A46 Adressa
+    da: "distilbert-base-multilingual-cased"    # A46 EB-NeRD
+  hf_revisions: {}                              # populate during Phase-1 step 1
+  freeze: false                                 # A45 unfrozen
+  tokenizer_max_length: 32                      # A47
+  tokenizer_static_padding: false               # A47
+
+loss:
+  type: "kl_divergence"
+  direction: "P_target_KL_P_predicted"          # A48; KL(P_target || P_predicted)
+  epsilon_floor: 1.0e-12                        # A49
+  label_smoothing: 0.0                          # A50
+
+training:
+  batch_size: 64                                # paper-explicit
+  learning_rate: 5.0e-5                         # paper-explicit
+  optimizer: "AdamW"                            # paper-explicit
+  weight_decay: 0.01                            # A55
+  grad_clip_max_norm: 1.0                       # A53
+  warmup_fraction_of_steps: 0.10                # A54
+  mixed_precision: "bf16_encoder_fp32_loss"     # A56
+  shuffle_per_epoch: true                       # A52
+  shuffle_seed: 42                              # A52
+  early_stopping_patience_epochs: 3             # paper-explicit
+  validation_fraction: 0.05                     # A51
+
+evaluation:
+  per_impression: true                          # A60 (MIND); A65
+  metrics: ["mrr", "ndcg5", "ndcg10", "latency_ms_per_rec"]
+  latency:
+    batch_size: 1                               # A64
+    gpu: "single_A100_warm_cache"               # A64
+    exclude_data_loading: true                  # A64

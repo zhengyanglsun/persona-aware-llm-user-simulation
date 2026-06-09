@@ -1,0 +1,15 @@
+# LAUS simulator config — T=1 ablation (no permutation averaging).
+# Reproduces the Park 2025 Table 2 "LAUS - Permutations" row.
+
+inherits: ./laus_contriever.yaml
+
+condition_id: "LAUS-T1"
+
+simulator:
+  T: 1   # ablation
+
+permutations:
+  generator: "random_distinct_seeded"
+  T: 1
+  reject_identical: false
+  same_L_across_permutations: true

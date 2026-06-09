@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paus/schemas/manifest.schema.json",
+  "title": "Per-run manifest schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "phase",
+    "condition",
+    "dataset",
+    "regime",
+    "seed",
+    "git_sha",
+    "env_hash",
+    "gpu",
+    "os",
+    "datetime_utc_start",
+    "datetime_utc_end",
+    "wallclock_sec",
+    "llm_call_count",
+    "llm_prompt_token_count",
+    "llm_completion_token_count",
+    "gpu_hours",
+    "parent_run_ids",
+    "config_sha",
+    "prompt_sha",
+    "tolerance_window"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "phase": { "type": "integer", "enum": [1, 2] },
+    "condition": { "type": "string", "minLength": 1 },
+    "dataset": { "type": "string", "enum": ["mind", "adressa", "ebnerd"] },
+    "regime": { "type": "string", "enum": ["real_only", "L5a_synthetic_only", "L5b_real_plus_synthetic"] },
+    "seed": { "type": "integer", "minimum": 0 },
+    "git_sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "env_hash": { "type": "string", "pattern": "^[0-9a-f]{16,64}$" },
+    "gpu": { "type": "string" },
+    "os": { "type": "string" },
+    "datetime_utc_start": { "type": "string", "format": "date-time" },
+    "datetime_utc_end": { "type": "string", "format": "date-time" },
+    "wallclock_sec": { "type": "number", "minimum": 0 },
+    "llm_call_count": { "type": "integer", "minimum": 0 },
+    "llm_prompt_token_count": { "type": "integer", "minimum": 0 },
+    "llm_completion_token_count": { "type": "integer", "minimum": 0 },
+    "gpu_hours": { "type": "number", "minimum": 0 },
+    "parent_run_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "config_sha": { "type": "string", "pattern": "^[0-9a-f]{8,64}$" },
+    "prompt_sha": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[0-9a-f]{8,64}$" },
+        { "type": "null" }
+      ]
+    },
+    "tolerance_window": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mrr", "ndcg5", "ndcg10"],
+          "properties": {
+            "mrr": { "type": "number", "minimum": 0 },
+            "ndcg5": { "type": "number", "minimum": 0 },
+            "ndcg10": { "type": "number", "minimum": 0 }
+          }
+        },
+        { "type": "null" }
+      ]
+    }
+  }
+}

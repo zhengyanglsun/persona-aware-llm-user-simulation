@@ -1,0 +1,9 @@
+# LAUS simulator config — random-only ablation (no Contriever retrieval).
+# Reproduces the Park 2025 Table 2 "LAUS - RCS" row.
+
+inherits: ./laus_random.yaml
+
+condition_id: "LAUS-RandomOnly"
+
+candidates:
+  sampler: "random"   # explicit override; no Contriever

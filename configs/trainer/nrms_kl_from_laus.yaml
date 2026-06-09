@@ -1,0 +1,27 @@
+# NRMS-DistilBERT trainer — KL-divergence on simulator-produced P_i.
+# Used for every LAUS / Persona-LAUS condition.
+
+inherits: ../base.yaml
+
+trainer_id: "nrms_kl_from_laus"
+nrms_config: "../models/nrms_distilbert.yaml"
+
+input:
+  source: "simulator_output"        # parent_run_ids points to the simulator run
+  target_distribution: "averaged_P_i"
+
+regime: "L5a_synthetic_only"        # overridden by regime config for L5b
+
+logging:
+  per_epoch_jsonl: true
+  emit_keys:
+    - epoch
+    - train_loss
+    - val_loss
+    - val_mrr
+    - val_ndcg5
+    - val_ndcg10
+    - lr
+    - time_sec
+    - grad_norm_mean
+    - early_stop_counter

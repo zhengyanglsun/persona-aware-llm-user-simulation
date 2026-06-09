@@ -1,0 +1,22 @@
+# NRMS-DistilBERT trainer — real-only supervised baseline.
+# Run FIRST (Phase-1 step 5) to measure seed variance and freeze the gate tolerance.
+
+inherits: ../base.yaml
+
+trainer_id: "nrms_supervised_real"
+nrms_config: "../models/nrms_distilbert.yaml"
+
+input:
+  source: "real_impressions"
+  target: "binary_click_labels"        # standard NRMS supervised setup
+  loss_override: "cross_entropy"        # supervised real-only does NOT use KL
+
+regime: "real_only"
+
+emits_tolerance:
+  freeze_endpoints_lock: true
+  tolerance_rule: "max(2 * sigma_real, 0.005)"
+  refuse_to_overwrite_if_frozen: true
+
+logging:
+  per_epoch_jsonl: true

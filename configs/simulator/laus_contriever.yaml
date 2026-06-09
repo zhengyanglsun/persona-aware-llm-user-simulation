@@ -1,0 +1,42 @@
+# LAUS simulator config — Contriever-based candidate retrieval variant.
+# Park 2025 also uses Contriever for retrieval; this is the primary "LAUS" row in Table 2.
+
+inherits: ../base.yaml
+
+condition_id: "LAUS-RCS"   # "RCS" = retrieval candidate sampling
+phase: 1
+
+simulator:
+  L: 20
+  T: 3
+  M: 25
+
+model_config: "../models/llama3_1_70b_simulator.yaml"
+nrms_config: "../models/nrms_distilbert.yaml"
+contriever_config: "../models/contriever.yaml"
+
+candidates:
+  sampler: "contriever"            # A22, A24
+  retrieve_frequency: "per_step"   # A22
+  dedup_against_user_history: true # A23
+
+permutations:
+  generator: "random_distinct_seeded"
+  T: 3
+  reject_identical: true
+  same_L_across_permutations: true
+
+prompt:
+  template_id: "park2025_fig1_reconstruction_v1"
+  template_sha: null
+  history_ordering: "oldest_first"
+  max_title_length_tokens: 30
+  include_abstract: false
+  include_category: false
+  trailing_instruction_id: "default_v1"
+
+next_click_sampling:
+  temperature: 1.0
+  top_k: null
+  top_p: null
+  tie_breaking: "numpy_choice_p_order"

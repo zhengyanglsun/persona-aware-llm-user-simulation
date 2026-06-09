@@ -1,0 +1,54 @@
+# Adressa dataset config.
+# Related implementation assumptions: A36-A39, A57, A60, A62.
+
+inherits: ../base.yaml
+
+dataset_id: adressa
+language: no
+
+source:
+  base_url: "https://reclab.idi.ntnu.no/dataset/"
+  archives:
+    - name: "adressa_one_week"
+      url: null
+      sha256: null
+
+paths:
+  raw_root: "data/raw/adressa"
+  processed_root: "data/processed/adressa"
+  news_parquet: "data/processed/adressa/news.parquet"
+  behaviors_train_parquet: "data/processed/adressa/behaviors_train.parquet"
+  behaviors_val_parquet: "data/processed/adressa/behaviors_val.parquet"
+  behaviors_test_parquet: "data/processed/adressa/behaviors_test.parquet"
+  contriever_index: "data/processed/adressa/contriever_index"
+  pool_separation_report: "data/processed/adressa/pool_separation_report.json"
+
+preprocessing:
+  yi_2024_compliant: "best_effort_independent_reimplementation"   # A57
+  notes: |
+    Park 2025 references Yi et al. 2024 (paper ref [39]) for Adressa preprocessing.
+    We do not fetch external papers in this scaffold. The defensible default below
+    is documented as PAPER-AMBIGUITY A57 and will be ablated in Layer-6.
+  min_clicks_per_user: 5                              # A57 default
+  click_definition: "view_event_with_read_time_gt_threshold"
+  read_time_threshold_sec: 10                         # A57 default
+  chronological_split:
+    test_window_hours: 24
+    val_window_hours: 24
+    train_remainder: true
+
+split:
+  simulation_pool_source: "adressa_train_news_minus_eval_articles"
+  supervised_training_source: "adressa_train_behaviors"
+  evaluation_source: "adressa_test_behaviors"
+
+simulation:
+  n_simulated_users: 10000
+  user_selection: "uniform_random_from_train_users_with_history_ge_1"
+  user_selection_seed: 42
+  per_user_starting_history: "empty"
+  max_simulated_history_M: 25
+  cold_start_allowed: true
+
+leakage_check:
+  assert_simulation_pool_disjoint_eval_articles: true

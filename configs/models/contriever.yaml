@@ -1,0 +1,26 @@
+# Contriever candidate-retrieval config (paper-based default).
+# Related implementation assumptions: A17, A18, A19, A20, A21, A22.
+
+inherits: ../base.yaml
+
+model:
+  hf_id: "facebook/contriever"   # A17
+  hf_revision: null                # pin during Phase-1 step 1
+
+embedding:
+  input_text: "title_only"         # A18; alternatives: title_abstract, title_body
+  max_tokens: 64                   # A18
+  pooling: "mean"                  # mean of last-hidden-state token embeddings (Contriever default)
+
+retrieval:
+  similarity: "cosine"             # A20
+  history_aggregation: "mean_pool" # A19
+  tie_breaking: "stable_sort_by_article_id_asc"  # A21
+  retrieve_frequency: "per_step"   # A22
+  dedup_against_user_history: true # A23
+
+index:
+  backend: "faiss"
+  faiss_metric: "INNER_PRODUCT_WITH_L2_NORMALIZED"
+  faiss_index_type: "IndexFlatIP"
+  determinism: true

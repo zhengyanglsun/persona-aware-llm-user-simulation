@@ -1,0 +1,42 @@
+# LAUS simulator config — random candidate sampling variant.
+# Park 2025 includes random sampling as one of the two strategies (the other is Contriever).
+# This config corresponds to one of the two sampler arms.
+
+inherits: ../base.yaml
+
+condition_id: "LAUS-Random"
+phase: 1
+
+simulator:
+  L: 20            # paper-explicit
+  T: 3             # paper-explicit
+  M: 25            # paper-explicit; A39
+
+model_config: "../models/llama3_1_70b_simulator.yaml"
+nrms_config: "../models/nrms_distilbert.yaml"
+
+candidates:
+  sampler: "random"        # A24 / A16
+  random_seed_template: "hash(user_id, step_idx)"
+  dedup_against_user_history: true   # A23
+
+permutations:
+  generator: "random_distinct_seeded"  # A25
+  T: 3
+  reject_identical: true               # A25
+  same_L_across_permutations: true     # A26
+
+prompt:
+  template_id: "park2025_fig1_reconstruction_v1"   # A31; pinned SHA in src/prompt/templates.py
+  template_sha: null                               # populated by renderer at startup
+  history_ordering: "oldest_first"                 # A32
+  max_title_length_tokens: 30                      # A33
+  include_abstract: false                          # A34
+  include_category: false                          # A34
+  trailing_instruction_id: "default_v1"            # A35
+
+next_click_sampling:
+  temperature: 1.0   # A28
+  top_k: null
+  top_p: null
+  tie_breaking: "numpy_choice_p_order"   # A30

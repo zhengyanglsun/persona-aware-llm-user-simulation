@@ -1,0 +1,18 @@
+# L5a — synthetic-only training regime (matches Park 2025 "LAUS" row).
+# NRMS is trained on simulator output only; no real click data is used.
+
+regime_id: "L5a_synthetic_only"
+include_real_training_data: false
+include_synthetic_training_data: true
+real_to_synthetic_ratio: null
+
+usage_in_conditions:
+  - C2_LAUS
+  - C3_LAUS_neutral_summary
+  - C4_Persona_LAUS_full
+  - C5_Persona_LAUS_shuffled
+  - C6_Persona_LAUS_structured_only
+  - C7_Persona_LAUS_free_text_only
+  - C8a..C8i  # field-drop sweep
+  - C9_struct_correct_free_random
+  - C10_free_correct_struct_random

@@ -1,0 +1,19 @@
+# L5b — sparse-real + synthetic augmentation training regime (HEADLINE).
+# Matches Park 2025 "LAUS + Supervised" row. Primary regime for the new paper's central claim.
+
+regime_id: "L5b_real_plus_synthetic"
+include_real_training_data: true
+include_synthetic_training_data: true
+real_to_synthetic_ratio: "park2025_default"   # default budget matches Park; swept in Layer-6 robustness
+
+usage_in_conditions:
+  - C1_real_only          # special case: real only; no synthetic
+  - C2_LAUS
+  - C3_LAUS_neutral_summary
+  - C4_Persona_LAUS_full
+  - C5_Persona_LAUS_shuffled
+  - C6_Persona_LAUS_structured_only
+  - C7_Persona_LAUS_free_text_only
+  - C8a..C8i
+  - C9_struct_correct_free_random
+  - C10_free_correct_struct_random
