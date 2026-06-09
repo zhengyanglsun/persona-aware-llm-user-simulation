@@ -81,3 +81,22 @@ cookies.txt
 
 # Generated lockfile snapshots that live under artifacts/_env
 artifacts/_env/
+
+# ----------------------------------------------------------------------------
+# Local manuscript drafts and private writing snapshots
+# ----------------------------------------------------------------------------
+# Drafts and private result snapshots stay local; only the published /
+# camera-ready version is added back explicitly when the submission round is
+# complete.
+#
+# These rules MUST appear after the `!docs/**/*.md` un-ignore on line 62 above,
+# because gitignore precedence is "last matching pattern wins". Placing them
+# here lets the negation continue to protect normal docs (protocol_checklist,
+# statistical_plan, implementation_assumptions, etc.) while the specific
+# manuscript / snapshot patterns below override it.
+paper_draft_*.md
+docs/results_snapshot.md
+docs/statistical_artifact_requirements.md
+docs/statistical_results_v*.md
+docs/statistical_results_v*.json
+docs/*snapshot*.md
